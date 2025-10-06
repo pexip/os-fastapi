@@ -7,15 +7,12 @@ Subject: [PATCH] tests: fix test_exception_handler_body_access
  .../test_tutorial002.py                            | 14 ++++++++++++++
  1 file changed, 14 insertions(+)
 
-diff --git a/tests/test_tutorial/test_custom_request_and_route/test_tutorial002.py b/tests/test_tutorial/test_custom_request_and_route/test_tutorial002.py
-index 6f7355aaa1db9..32663c6bf8a8e 100644
 --- a/tests/test_tutorial/test_custom_request_and_route/test_tutorial002.py
 +++ b/tests/test_tutorial/test_custom_request_and_route/test_tutorial002.py
-@@ -27,6 +27,20 @@ def test_exception_handler_body_access():
-                 "body": '{"numbers": [1, 2, 3]}',
+@@ -29,6 +29,20 @@ def test_exception_handler_body_access()
              }
          }
-+    ) | IsDict(
+     ) | IsDict(
 +        {
 +            "detail": {
 +                "errors": [
@@ -29,6 +26,7 @@ index 6f7355aaa1db9..32663c6bf8a8e 100644
 +                "body": '{"numbers":[1,2,3]}',
 +            }
 +        }
-     ) | IsDict(
++    ) | IsDict(
          # TODO: remove when deprecating Pydantic v1
          {
+             "detail": {
