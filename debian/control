@@ -1,7 +1,8 @@
 Source: fastapi
 Section: python
 Priority: optional
-Maintainer: Sandro Tosi <morph@debian.org>
+Maintainer: Pexip AS <packaging@pexip.com>
+XSBC-Pexip-Original-Maintainer: Sandro Tosi <morph@debian.org>
 Build-Depends: debhelper-compat (= 13),
                pybuild-plugin-pyproject,
                python3-aiofiles <!nocheck>,
@@ -34,6 +35,7 @@ Homepage: https://github.com/tiangolo/fastapi
 Vcs-Git: https://salsa.debian.org/morph/fastapi.git
 Vcs-Browser: https://salsa.debian.org/morph/fastapi
 Testsuite: autopkgtest-pkg-pybuild
+XS-Pexip-Upstream: http://deb.debian.org/debian/ trixie
 
 Package: python3-fastapi
 Architecture: all
