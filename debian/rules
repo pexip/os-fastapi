@@ -10,11 +10,15 @@ export PYBUILD_NAME=fastapi
 # test_fastapi_cli -> executes coverage directly and expects fastapi to be fully installed
 # ignore::ResourceWarning -> see https://github.com/encode/starlette/pull/2693#issuecomment-2487626977
 # tests/test_multipart_installation.py -> now that both multipart and python-multipart are in debian, we need to relax some of these tests, since dont install our own multipart proxy
+
+# PEXIP: tests/test_tutorial/test_security/test_tutorial005.py as we're backporting to trixie and don't want/have pwdlib available yet
+
 export PYBUILD_TEST_ARGS=-W ignore::DeprecationWarning \
                          -W ignore::ResourceWarning \
                          --ignore=docs_src/ \
 			 --ignore-glob=tests/test_tutorial/test_sql_databases/test_tutorial* \
 			 --ignore=tests/test_response_by_alias.py \
+			 --ignore=tests/test_tutorial/test_security/test_tutorial005.py \
 			 --ignore=tests/test_multipart_installation.py \
 			 -k " \
 			         not test_root \
