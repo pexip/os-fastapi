@@ -1,6 +1,8 @@
 ---
-Bug-Database: https://github.com/tiangolo/fastapi/issues
-Bug-Submit: https://github.com/tiangolo/fastapi/issues/new
-Repository: https://github.com/tiangolo/fastapi.git
-Repository-Browse: https://github.com/tiangolo/fastapi
-Security-Contact: https://github.com/tiangolo/fastapi/tree/HEAD/SECURITY.md
+Bug-Database: https://github.com/fastapi/fastapi/issues
+Bug-Submit: https://github.com/fastapi/fastapi/issues/new
+Changelog: https://fastapi.tiangolo.com/release-notes/
+Documentation: https://fastapi.tiangolo.com
+Repository: https://github.com/fastapi/fastapi.git
+Repository-Browse: https://github.com/fastapi/fastapi
+Security-Contact: https://github.com/fastapi/fastapi/security/policy

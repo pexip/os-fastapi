@@ -1,4 +1,4 @@
-# Eventos de Lifespan
+# Eventos de Lifespan { #lifespan-events }
 
 Puedes definir lógica (código) que debería ser ejecutada antes de que la aplicación **inicie**. Esto significa que este código será ejecutado **una vez**, **antes** de que la aplicación **comience a recibir requests**.
 
@@ -6,13 +6,13 @@ De la misma manera, puedes definir lógica (código) que debería ser ejecutada 
 
 Debido a que este código se ejecuta antes de que la aplicación **comience** a tomar requests, y justo después de que **termine** de manejarlos, cubre todo el **lifespan** de la aplicación (la palabra "lifespan" será importante en un momento 😉).
 
-Esto puede ser muy útil para configurar **recursos** que necesitas usar para toda la app, y que son **compartidos** entre requests, y/o que necesitas **limpiar** después. Por ejemplo, un pool de conexiones a una base de datos, o cargando un modelo de machine learning compartido.
+Esto puede ser muy útil para configurar **recursos** que necesitas usar para toda la app, y que son **compartidos** entre requests, y/o que necesitas **limpiar** después. Por ejemplo, un pool de conexiones a una base de datos, o cargando un modelo de Machine Learning compartido.
 
-## Caso de Uso
+## Caso de Uso { #use-case }
 
 Empecemos con un ejemplo de **caso de uso** y luego veamos cómo resolverlo con esto.
 
-Imaginemos que tienes algunos **modelos de machine learning** que quieres usar para manejar requests. 🤖
+Imaginemos que tienes algunos **modelos de Machine Learning** que quieres usar para manejar requests. 🤖
 
 Los mismos modelos son compartidos entre requests, por lo que no es un modelo por request, o uno por usuario o algo similar.
 
@@ -22,7 +22,7 @@ Podrías cargarlo en el nivel superior del módulo/archivo, pero eso también si
 
 Eso es lo que resolveremos, vamos a cargar el modelo antes de que los requests sean manejados, pero solo justo antes de que la aplicación comience a recibir requests, no mientras el código se está cargando.
 
-## Lifespan
+## Lifespan { #lifespan }
 
 Puedes definir esta lógica de *startup* y *shutdown* usando el parámetro `lifespan` de la app de `FastAPI`, y un "context manager" (te mostraré lo que es en un momento).
 
@@ -32,7 +32,7 @@ Creamos una función asíncrona `lifespan()` con `yield` así:
 
 {* ../../docs_src/events/tutorial003.py hl[16,19] *}
 
-Aquí estamos simulando la operación costosa de *startup* de cargar el modelo poniendo la función del (falso) modelo en el diccionario con modelos de machine learning antes del `yield`. Este código será ejecutado **antes** de que la aplicación **comience a tomar requests**, durante el *startup*.
+Aquí estamos simulando la operación costosa de *startup* de cargar el modelo poniendo la función del (falso) modelo en el diccionario con modelos de Machine Learning antes del `yield`. Este código será ejecutado **antes** de que la aplicación **comience a tomar requests**, durante el *startup*.
 
 Y luego, justo después del `yield`, quitaremos el modelo de memoria. Este código será ejecutado **después** de que la aplicación **termine de manejar requests**, justo antes del *shutdown*. Esto podría, por ejemplo, liberar recursos como la memoria o una GPU.
 
@@ -44,7 +44,7 @@ Quizás necesites iniciar una nueva versión, o simplemente te cansaste de ejecu
 
 ///
 
-### Función de Lifespan
+### Función de Lifespan { #lifespan-function }
 
 Lo primero que hay que notar es que estamos definiendo una función asíncrona con `yield`. Esto es muy similar a las Dependencias con `yield`.
 
@@ -54,7 +54,7 @@ La primera parte de la función, antes del `yield`, será ejecutada **antes** de
 
 Y la parte después del `yield` será ejecutada **después** de que la aplicación haya terminado.
 
-### Async Context Manager
+### Async Context Manager { #async-context-manager }
 
 Si revisas, la función está decorada con un `@asynccontextmanager`.
 
@@ -62,7 +62,7 @@ Eso convierte a la función en algo llamado un "**async context manager**".
 
 {* ../../docs_src/events/tutorial003.py hl[1,13] *}
 
-Un **context manager** en Python es algo que puedes usar en una declaración `with`, por ejemplo, `open()` puede ser usado como un context manager:
+Un **context manager** en Python es algo que puedes usar en un statement `with`, por ejemplo, `open()` puede ser usado como un context manager:
 
 ```Python
 with open("file.txt") as file:
@@ -84,7 +84,7 @@ El parámetro `lifespan` de la app de `FastAPI` toma un **async context manager*
 
 {* ../../docs_src/events/tutorial003.py hl[22] *}
 
-## Eventos Alternativos (obsoleto)
+## Eventos Alternativos (obsoleto) { #alternative-events-deprecated }
 
 /// warning | Advertencia
 
@@ -100,7 +100,7 @@ Puedes definir manejadores de eventos (funciones) que necesitan ser ejecutadas a
 
 Estas funciones pueden ser declaradas con `async def` o `def` normal.
 
-### Evento `startup`
+### Evento `startup` { #startup-event }
 
 Para añadir una función que debería ejecutarse antes de que la aplicación inicie, declárala con el evento `"startup"`:
 
@@ -112,7 +112,7 @@ Puedes añadir más de un manejador de eventos.
 
 Y tu aplicación no comenzará a recibir requests hasta que todos los manejadores de eventos `startup` hayan completado.
 
-### Evento `shutdown`
+### Evento `shutdown` { #shutdown-event }
 
 Para añadir una función que debería ejecutarse cuando la aplicación se esté cerrando, declárala con el evento `"shutdown"`:
 
@@ -120,7 +120,7 @@ Para añadir una función que debería ejecutarse cuando la aplicación se esté
 
 Aquí, la función manejadora del evento `shutdown` escribirá una línea de texto `"Application shutdown"` a un archivo `log.txt`.
 
-/// info | Información
+/// note | Nota
 
 En la función `open()`, el `mode="a"` significa "añadir", por lo tanto, la línea será añadida después de lo que sea que esté en ese archivo, sin sobrescribir el contenido anterior.
 
@@ -138,7 +138,7 @@ Por eso, declaramos la función manejadora del evento con `def` estándar en vez
 
 ///
 
-### `startup` y `shutdown` juntos
+### `startup` y `shutdown` juntos { #startup-and-shutdown-together }
 
 Hay una gran posibilidad de que la lógica para tu *startup* y *shutdown* esté conectada, podrías querer iniciar algo y luego finalizarlo, adquirir un recurso y luego liberarlo, etc.
 
@@ -146,20 +146,20 @@ Hacer eso en funciones separadas que no comparten lógica o variables juntas es 
 
 Debido a eso, ahora se recomienda en su lugar usar el `lifespan` como se explicó arriba.
 
-## Detalles Técnicos
+## Detalles Técnicos { #technical-details }
 
 Solo un detalle técnico para los nerds curiosos. 🤓
 
-Por debajo, en la especificación técnica ASGI, esto es parte del <a href="https://asgi.readthedocs.io/en/latest/specs/lifespan.html" class="external-link" target="_blank">Protocolo de Lifespan</a>, y define eventos llamados `startup` y `shutdown`.
+Por debajo, en la especificación técnica ASGI, esto es parte del [Protocolo de Lifespan](https://asgi.readthedocs.io/en/latest/specs/lifespan.html), y define eventos llamados `startup` y `shutdown`.
 
-/// info | Información
+/// note | Nota
 
-Puedes leer más sobre los manejadores `lifespan` de Starlette en <a href="https://www.starlette.io/lifespan/" class="external-link" target="_blank">la documentación de `Lifespan` de Starlette</a>.
+Puedes leer más sobre los manejadores `lifespan` de Starlette en [la documentación de Lifespan de Starlette](https://starlette.dev/lifespan/).
 
 Incluyendo cómo manejar el estado de lifespan que puede ser usado en otras áreas de tu código.
 
 ///
 
-## Sub Aplicaciones
+## Sub Aplicaciones { #sub-applications }
 
-🚨 Ten en cuenta que estos eventos de lifespan (startup y shutdown) solo serán ejecutados para la aplicación principal, no para [Sub Aplicaciones - Mounts](sub-applications.md){.internal-link target=_blank}.
+🚨 Ten en cuenta que estos eventos de lifespan (startup y shutdown) solo serán ejecutados para la aplicación principal, no para [Sub Aplicaciones - Mounts](sub-applications.md).

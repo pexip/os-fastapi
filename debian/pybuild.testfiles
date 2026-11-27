@@ -1,3 +1,5 @@
 docs_src
 tests
-docs/en/docs/img/
+docs/en/docs/img/favicon.png docs/en/docs/img/
+scripts
+pyproject.toml

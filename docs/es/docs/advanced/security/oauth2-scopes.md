@@ -1,4 +1,5 @@
-# Scopes de OAuth2
+# Scopes de OAuth2 { #oauth2-scopes }
+
 
 Puedes usar scopes de OAuth2 directamente con **FastAPI**, están integrados para funcionar de manera fluida.
 
@@ -26,7 +27,7 @@ Pero si sabes que lo necesitas, o tienes curiosidad, sigue leyendo.
 
 ///
 
-## Scopes de OAuth2 y OpenAPI
+## Scopes de OAuth2 y OpenAPI { #oauth2-scopes-and-openapi }
 
 La especificación de OAuth2 define "scopes" como una lista de strings separados por espacios.
 
@@ -46,7 +47,7 @@ Normalmente se utilizan para declarar permisos de seguridad específicos, por ej
 * `instagram_basic` es usado por Facebook / Instagram.
 * `https://www.googleapis.com/auth/drive` es usado por Google.
 
-/// info | Información
+/// note | Nota
 
 En OAuth2 un "scope" es solo un string que declara un permiso específico requerido.
 
@@ -58,21 +59,21 @@ Para OAuth2 son solo strings.
 
 ///
 
-## Vista global
+## Vista global { #global-view }
 
-Primero, echemos un vistazo rápido a las partes que cambian desde los ejemplos en el **Tutorial - User Guide** principal para [OAuth2 con Password (y hashing), Bearer con tokens JWT](../../tutorial/security/oauth2-jwt.md){.internal-link target=_blank}. Ahora usando scopes de OAuth2:
+Primero, echemos un vistazo rápido a las partes que cambian desde los ejemplos en el **Tutorial - User Guide** principal para [OAuth2 con Password (y hashing), Bearer con tokens JWT](../../tutorial/security/oauth2-jwt.md). Ahora usando scopes de OAuth2:
 
-{* ../../docs_src/security/tutorial005_an_py310.py hl[5,9,13,47,65,106,108:116,122:125,129:135,140,156] *}
+{* ../../docs_src/security/tutorial005.py hl[5,9,13,47,65,106,108:116,122:126,130:136,141,157] *}
 
 Ahora revisemos esos cambios paso a paso.
 
-## Esquema de seguridad OAuth2
+## Esquema de seguridad OAuth2 { #oauth2-security-scheme }
 
 El primer cambio es que ahora estamos declarando el esquema de seguridad OAuth2 con dos scopes disponibles, `me` y `items`.
 
 El parámetro `scopes` recibe un `dict` con cada scope como clave y la descripción como valor:
 
-{* ../../docs_src/security/tutorial005_an_py310.py hl[63:66] *}
+{* ../../docs_src/security/tutorial005.py hl[63:66] *}
 
 Como ahora estamos declarando esos scopes, aparecerán en la documentación de la API cuando inicies sesión/autorices.
 
@@ -82,7 +83,7 @@ Este es el mismo mecanismo utilizado cuando das permisos al iniciar sesión con 
 
 <img src="/img/tutorial/security/image11.png">
 
-## Token JWT con scopes
+## Token JWT con scopes { #jwt-token-with-scopes }
 
 Ahora, modifica la *path operation* del token para devolver los scopes solicitados.
 
@@ -98,9 +99,9 @@ Pero en tu aplicación, por seguridad, deberías asegurarte de añadir solo los 
 
 ///
 
-{* ../../docs_src/security/tutorial005_an_py310.py hl[156] *}
+{* ../../docs_src/security/tutorial005.py hl[157] *}
 
-## Declarar scopes en *path operations* y dependencias
+## Declarar scopes en *path operations* y dependencias { #declare-scopes-in-path-operations-and-dependencies }
 
 Ahora declaramos que la *path operation* para `/users/me/items/` requiere el scope `items`.
 
@@ -124,9 +125,9 @@ Lo estamos haciendo aquí para demostrar cómo **FastAPI** maneja scopes declara
 
 ///
 
-{* ../../docs_src/security/tutorial005_an_py310.py hl[5,140,171] *}
+{* ../../docs_src/security/tutorial005.py hl[5,141,172] *}
 
-/// info | Información Técnica
+/// note | Detalles técnicos
 
 `Security` es en realidad una subclase de `Depends`, y tiene solo un parámetro extra que veremos más adelante.
 
@@ -136,7 +137,7 @@ Pero cuando importas `Query`, `Path`, `Depends`, `Security` y otros de `fastapi`
 
 ///
 
-## Usar `SecurityScopes`
+## Usar `SecurityScopes` { #use-securityscopes }
 
 Ahora actualiza la dependencia `get_current_user`.
 
@@ -150,9 +151,9 @@ También declaramos un parámetro especial de tipo `SecurityScopes`, importado d
 
 Esta clase `SecurityScopes` es similar a `Request` (`Request` se usó para obtener el objeto request directamente).
 
-{* ../../docs_src/security/tutorial005_an_py310.py hl[9,106] *}
+{* ../../docs_src/security/tutorial005.py hl[9,106] *}
 
-## Usar los `scopes`
+## Usar los `scopes` { #use-the-scopes }
 
 El parámetro `security_scopes` será del tipo `SecurityScopes`.
 
@@ -164,9 +165,9 @@ Creamos una `HTTPException` que podemos reutilizar (`raise`) más tarde en vario
 
 En esta excepción, incluimos los scopes requeridos (si los hay) como un string separado por espacios (usando `scope_str`). Ponemos ese string que contiene los scopes en el header `WWW-Authenticate` (esto es parte de la especificación).
 
-{* ../../docs_src/security/tutorial005_an_py310.py hl[106,108:116] *}
+{* ../../docs_src/security/tutorial005.py hl[106,108:116] *}
 
-## Verificar el `username` y la forma de los datos
+## Verificar el `username` y la forma de los datos { #verify-the-username-and-data-shape }
 
 Verificamos que obtenemos un `username`, y extraemos los scopes.
 
@@ -180,17 +181,17 @@ En lugar de, por ejemplo, un `dict`, o algo más, ya que podría romper la aplic
 
 También verificamos que tenemos un usuario con ese username, y si no, lanzamos esa misma excepción que creamos antes.
 
-{* ../../docs_src/security/tutorial005_an_py310.py hl[47,117:128] *}
+{* ../../docs_src/security/tutorial005.py hl[47,117:129] *}
 
-## Verificar los `scopes`
+## Verificar los `scopes` { #verify-the-scopes }
 
 Ahora verificamos que todos los scopes requeridos, por esta dependencia y todos los dependientes (incluyendo *path operations*), estén incluidos en los scopes proporcionados en el token recibido, de lo contrario, lanzamos una `HTTPException`.
 
 Para esto, usamos `security_scopes.scopes`, que contiene una `list` con todos estos scopes como `str`.
 
-{* ../../docs_src/security/tutorial005_an_py310.py hl[129:135] *}
+{* ../../docs_src/security/tutorial005.py hl[130:136] *}
 
-## Árbol de dependencias y scopes
+## Árbol de dependencias y scopes { #dependency-tree-and-scopes }
 
 Revisemos de nuevo este árbol de dependencias y los scopes.
 
@@ -223,7 +224,7 @@ Todo depende de los `scopes` declarados en cada *path operation* y cada dependen
 
 ///
 
-## Más detalles sobre `SecurityScopes`
+## Más detalles sobre `SecurityScopes` { #more-details-about-securityscopes }
 
 Puedes usar `SecurityScopes` en cualquier punto, y en múltiples lugares, no tiene que ser en la dependencia "raíz".
 
@@ -233,7 +234,7 @@ Debido a que `SecurityScopes` tendrá todos los scopes declarados por dependient
 
 Serán verificados independientemente para cada *path operation*.
 
-## Revisa
+## Revisa { #check-it }
 
 Si abres la documentación de la API, puedes autenticarte y especificar qué scopes deseas autorizar.
 
@@ -245,7 +246,7 @@ Y si seleccionas el scope `me` pero no el scope `items`, podrás acceder a `/use
 
 Eso es lo que pasaría a una aplicación de terceros que intentara acceder a una de estas *path operations* con un token proporcionado por un usuario, dependiendo de cuántos permisos el usuario otorgó a la aplicación.
 
-## Acerca de las integraciones de terceros
+## Acerca de las integraciones de terceros { #about-third-party-integrations }
 
 En este ejemplo estamos usando el flujo de OAuth2 "password".
 
@@ -269,6 +270,6 @@ Pero al final, están implementando el mismo estándar OAuth2.
 
 **FastAPI** incluye utilidades para todos estos flujos de autenticación OAuth2 en `fastapi.security.oauth2`.
 
-## `Security` en `dependencies` del decorador
+## `Security` en `dependencies` del decorador { #security-in-decorator-dependencies }
 
-De la misma manera que puedes definir una `list` de `Depends` en el parámetro `dependencies` del decorador (como se explica en [Dependencias en decoradores de path operation](../../tutorial/dependencies/dependencies-in-path-operation-decorators.md){.internal-link target=_blank}), también podrías usar `Security` con `scopes` allí.
+De la misma manera que puedes definir una `list` de `Depends` en el parámetro `dependencies` del decorador (como se explica en [Dependencias en decoradores de path operation](../../tutorial/dependencies/dependencies-in-path-operation-decorators.md)), también podrías usar `Security` con `scopes` allí.

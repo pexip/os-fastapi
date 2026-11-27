@@ -1,3 +1,158 @@
+fastapi (0.165.0-1) unstable; urgency=medium
+
+  * New upstream release
+  * debian/control
+    - bump starlette to (>= 1.6.0) in b-d, the new minimum version
+    - add strawberry-graphql to b-d, needed by tests
+    - add sqlmodel to b-d, needed by tests
+    - add pydantic-extra-types to b-d, needed by tests
+  * debian/rules
+    - run again the graphql tutorial tests, strawberry-graphql is now in testing
+    - run again the sql databases tutorial tests, sqlmodel is now in testing
+    - run again test_fastapi_cli_not_installed, the exclusion of
+      test_fastapi_cli matched it too; update the reason for that exclusion
+    - ignore only the utcfromtimestamp() DeprecationWarning protobuf emits,
+      instead of all DeprecationWarnings
+    - drop --ignore=docs_src/, upstream's pytest configuration already has it
+  * debian/pybuild.testfiles
+    - copy pyproject.toml, so autopkgtest uses upstream's pytest configuration
+      too, like the build
+
+ -- Sandro Tosi <morph@debian.org>  Fri, 27 Nov 2026 00:26:09 -0500
+
+fastapi (0.162.4-1) unstable; urgency=medium
+
+  * New upstream release
+  * debian/control
+    - add anyio (>= 4.1.0) to b-d, now a direct runtime dependency
+    - add slugify to b-d, needed by the new test of upstream's docs scripts
+    - add opentelemetry-instrumentation-fastapi to b-d, needed by tests
+  * debian/rules
+    - run again the telemetry tests of the integration with
+      opentelemetry-instrumentation-fastapi, now in testing
+    - update the reason for skipping the logfire telemetry tests: python-logfire
+      is now in Debian, but it build-depends on fastapi and is not in testing
+    - stop ignoring ResourceWarning, the tests no longer emit it
+    - document why DeprecationWarning is ignored
+
+ -- Sandro Tosi <morph@debian.org>  Wed, 11 Nov 2026 00:03:36 -0500
+
+fastapi (0.162.0-1) unstable; urgency=medium
+
+  * New upstream release
+  * debian/rules
+    - run again the telemetry tests exporting via OTLP HTTP, #1151142 is fixed
+      in opentelemetry 1.45.1-2
+    - update the reason for skipping the opentelemetry-instrumentation-fastapi
+      telemetry tests: it is now in Debian, but it build-depends on fastapi
+      and is not in testing
+
+ -- Sandro Tosi <morph@debian.org>  Fri, 30 Oct 2026 02:30:49 -0400
+
+fastapi (0.143.3-1) unstable; urgency=medium
+
+  * New upstream release
+  * debian/rules
+    - temporarily skip the telemetry tests exporting via OTLP HTTP;
+      opentelemetry-exporter-otlp-proto-http 1.45.1-1 can't be imported, see
+      #1151142
+    - update the reason for skipping the graphql tests: strawberry-graphql is
+      now in Debian, but it build-depends on fastapi and is not in testing
+  * debian/python3-fastapi.NEWS
+    - document that the automatic OpenTelemetry exporter setup is now opt-in
+
+ -- Sandro Tosi <morph@debian.org>  Sat, 17 Oct 2026 17:13:45 -0400
+
+fastapi (0.142.2-1) unstable; urgency=medium
+
+  * New upstream release
+  * debian/control
+    - add versioned b-d on opentelemetry-api, new upstream dependency
+    - add opentelemetry-sdk, opentelemetry-exporter-otlp-proto-http and
+      sentry-sdk to b-d, needed by tests
+    - add Suggests on opentelemetry-sdk and
+      opentelemetry-exporter-otlp-proto-http, needed to export telemetry to
+      an OTLP endpoint
+  * debian/rules
+    - skip the telemetry tests of the integration with
+      opentelemetry-instrumentation-fastapi and logfire, not available in
+      Debian
+    - skip test_translate, it tests upstream's docs translation tooling (not
+      shipped) and needs git
+    - exempt 127.0.0.1 from the pybuild proxy, so the telemetry tests can
+      reach their local OTLP collector
+
+ -- Sandro Tosi <morph@debian.org>  Sun, 04 Oct 2026 01:08:42 -0400
+
+fastapi (0.141.1-2) unstable; urgency=medium
+
+  * debian/control
+    - bump debhelper compat to 14; add dh-sequence-python3 and
+      dh-sequence-single-binary to b-d
+    - drop the manual Depends on pydantic and starlette, and the substvars;
+      dh_python3 generates the versioned dependencies from the upstream
+      metadata
+    - bump versioned b-d on pydantic, starlette and typing-extensions to the
+      upstream minimums; add versioned b-d on annotated-doc and
+      typing-inspection
+    - drop aiofiles, aiosqlite, databases, passlib, peewee and requests from
+      b-d, no longer needed by tests
+    - add sqlalchemy to b-d, needed by tests and previously pulled in by
+      databases
+    - drop Priority, optional is now the default
+    - bump Standards-Version to 4.7.4.1 (no further changes needed)
+    - point Homepage to the new upstream location
+    - fix the bullet list formatting in the long description; drop the
+      outdated minimum Python version
+  * debian/rules
+    - drop --with python3, replaced by dh-sequence-python3
+    - run test_response_by_alias, test_root, test_async_testing,
+      test_dependency_gets_exception and test_path_operation_img, now passing
+    - install the upstream changelog; patch by Julian Gilbey; Closes: #1093472
+    - don't install the fastapi command, it requires fastapi-cli which is not
+      available in Debian; Closes: #1090781
+  * debian/pybuild.testfiles
+    - install favicon.png at the path expected by test_path_operation_img;
+      the docs/en/docs/img/ entry was not copying anything
+  * debian/python3-fastapi.pyremove
+    - remove the .agents directory, containing the upstream AI agent skill
+  * debian/source/options
+    - remove, pdm-backend doesn't generate egg-info
+  * debian/copyright
+    - update upstream source URL; add stanza for termynal; extend packaging
+      copyright years
+  * debian/watch
+    - convert to version 5, using the GitHub template
+  * debian/upstream/metadata
+    - update to the new upstream location; add Changelog and Documentation
+
+ -- Sandro Tosi <morph@debian.org>  Sat, 26 Sep 2026 03:56:39 -0400
+
+fastapi (0.141.1-1) unstable; urgency=medium
+
+  * New upstream release
+  * debian/control
+    - add httpx2 to b-d, needed by tests; Closes: #1143752
+    - add typer to b-d, needed by tests
+    - update b-d on multipart to simply python3-python-multipart; Closes: #1093474
+  * debian/pybuild.testfiles
+    - install scripts/ when running tests
+
+ -- Sandro Tosi <morph@debian.org>  Mon, 14 Sep 2026 02:24:41 -0400
+
+fastapi (0.135.3-1) unstable; urgency=medium
+
+  * New upstream release; Closes: #1132860
+  * debian/patches/*
+    - drop patches, merged upstream
+  * debian/control
+    - add a2wsgi, annotated-doc, pytest-timeout, pytest-xdist, uvicorn to b-d,
+      needed by tests
+  * debian/rules
+    - skip test_graphql, depends on strawberry which is not available in debian
+
+ -- Sandro Tosi <morph@debian.org>  Tue, 14 Apr 2026 00:38:17 -0400
+
 fastapi (0.118.0-1) unstable; urgency=medium
 
   * New upstream release

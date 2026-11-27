@@ -1,14 +1,19 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: fastapi
 Upstream-Contact: Sebastián Ramírez <tiangolo@gmail.com>
-Source: https://github.com/tiangolo/fastapi
+Source: https://github.com/fastapi/fastapi
 
 Files: *
 Copyright: (c) 2018 Sebastián Ramírez
 License: Expat
 
+Files: docs/en/docs/css/termynal.css
+       docs/en/docs/js/termynal.js
+Copyright: Ines Montani <ines@ines.io>
+License: Expat
+
 Files: debian/*
-Copyright: 2020-2023 © Sandro Tosi <morph@debian.org>
+Copyright: 2020-2026 © Sandro Tosi <morph@debian.org>
 License: Expat
 
 License: Expat

@@ -6,7 +6,7 @@ You can define Cookie parameters the same way you define `Query` and `Path` para
 
 First import `Cookie`:
 
-{* ../../docs_src/cookie_params/tutorial001_an_py310.py hl[3] *}
+{* ../../docs_src/cookie_params/tutorial001.py hl[3] *}
 
 ## Declare `Cookie` parameters { #declare-cookie-parameters }
 
@@ -14,7 +14,7 @@ Then declare the cookie parameters using the same structure as with `Path` and `
 
 You can define the default value as well as all the extra validation or annotation parameters:
 
-{* ../../docs_src/cookie_params/tutorial001_an_py310.py hl[9] *}
+{* ../../docs_src/cookie_params/tutorial001.py hl[9] *}
 
 /// note | Technical Details
 
@@ -24,13 +24,13 @@ But remember that when you import `Query`, `Path`, `Cookie` and others from `fas
 
 ///
 
-/// info
+/// note
 
 To declare cookies, you need to use `Cookie`, because otherwise the parameters would be interpreted as query parameters.
 
 ///
 
-/// info
+/// note
 
 Have in mind that, as **browsers handle cookies** in special ways and behind the scenes, they **don't** easily allow **JavaScript** to touch them.
 
