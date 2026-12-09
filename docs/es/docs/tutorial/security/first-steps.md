@@ -1,4 +1,4 @@
-# Seguridad - Primeros pasos
+# Seguridad - Primeros pasos { #security-first-steps }
 
 Imaginemos que tienes tu API de **backend** en algún dominio.
 
@@ -12,28 +12,28 @@ Pero vamos a ahorrarte el tiempo de leer la larga especificación completa solo 
 
 Usemos las herramientas proporcionadas por **FastAPI** para manejar la seguridad.
 
-## Cómo se ve
+## Cómo se ve { #how-it-looks }
 
 Primero solo usemos el código y veamos cómo funciona, y luego volveremos para entender qué está sucediendo.
 
-## Crea `main.py`
+## Crea `main.py` { #create-main-py }
 
 Copia el ejemplo en un archivo `main.py`:
 
-{* ../../docs_src/security/tutorial001_an_py39.py *}
+{* ../../docs_src/security/tutorial001.py *}
 
-## Ejecútalo
+## Ejecútalo { #run-it }
 
-/// info | Información
+/// note | Nota
 
-El paquete <a href="https://github.com/Kludex/python-multipart" class="external-link" target="_blank">`python-multipart`</a> se instala automáticamente con **FastAPI** cuando ejecutas el comando `pip install "fastapi[standard]"`.
+El paquete [`python-multipart`](https://github.com/Kludex/python-multipart) se instala automáticamente con **FastAPI** cuando ejecutas el comando `uv add "fastapi[standard]"`.
 
-Sin embargo, si usas el comando `pip install fastapi`, el paquete `python-multipart` no se incluye por defecto.
+Sin embargo, si usas el comando `uv add fastapi`, el paquete `python-multipart` no se incluye por defecto.
 
-Para instalarlo manualmente, asegúrate de crear un [entorno virtual](../../virtual-environments.md){.internal-link target=_blank}, activarlo, y luego instalarlo con:
+Para instalarlo manualmente, agrégalo a tu proyecto con:
 
 ```console
-$ pip install python-multipart
+$ uv add python-multipart
 ```
 
 Esto se debe a que **OAuth2** utiliza "form data" para enviar el `username` y `password`.
@@ -45,22 +45,22 @@ Ejecuta el ejemplo con:
 <div class="termy">
 
 ```console
-$ fastapi dev main.py
+$ uv run fastapi dev
 
 <span style="color: green;">INFO</span>:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 ```
 
 </div>
 
-## Revisa
+## Revisa { #check-it }
 
-Ve a la documentación interactiva en: <a href="http://127.0.0.1:8000/docs" class="external-link" target="_blank">http://127.0.0.1:8000/docs</a>.
+Ve a la documentación interactiva en: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
 Verás algo así:
 
 <img src="/img/tutorial/security/image01.png">
 
-/// check | ¡Botón de autorización!
+/// tip | ¡Botón de autorización!
 
 Ya tienes un nuevo y brillante botón de "Authorize".
 
@@ -86,7 +86,7 @@ Puede ser utilizada por aplicaciones y sistemas de terceros.
 
 Y también puede ser utilizada por ti mismo, para depurar, revisar y probar la misma aplicación.
 
-## El flujo `password`
+## El flujo `password` { #the-password-flow }
 
 Ahora retrocedamos un poco y entendamos qué es todo eso.
 
@@ -112,13 +112,13 @@ Así que, revisémoslo desde ese punto de vista simplificado:
     * Así que, para autenticarse con nuestra API, envía un `header` `Authorization` con un valor de `Bearer ` más el token.
     * Si el token contiene `foobar`, el contenido del `header` `Authorization` sería: `Bearer foobar`.
 
-## `OAuth2PasswordBearer` de **FastAPI**
+## `OAuth2PasswordBearer` de **FastAPI** { #fastapis-oauth2passwordbearer }
 
 **FastAPI** proporciona varias herramientas, en diferentes niveles de abstracción, para implementar estas funcionalidades de seguridad.
 
 En este ejemplo vamos a usar **OAuth2**, con el flujo **Password**, usando un token **Bearer**. Hacemos eso utilizando la clase `OAuth2PasswordBearer`.
 
-/// info | Información
+/// note | Nota
 
 Un token "bearer" no es la única opción.
 
@@ -132,7 +132,7 @@ En ese caso, **FastAPI** también te proporciona las herramientas para construir
 
 Cuando creamos una instance de la clase `OAuth2PasswordBearer` pasamos el parámetro `tokenUrl`. Este parámetro contiene la URL que el cliente (el frontend corriendo en el navegador del usuario) usará para enviar el `username` y `password` a fin de obtener un token.
 
-{* ../../docs_src/security/tutorial001_an_py39.py hl[8] *}
+{* ../../docs_src/security/tutorial001.py hl[8] *}
 
 /// tip | Consejo
 
@@ -140,15 +140,15 @@ Aquí `tokenUrl="token"` se refiere a una URL relativa `token` que aún no hemos
 
 Porque estamos usando una URL relativa, si tu API estuviera ubicada en `https://example.com/`, entonces se referiría a `https://example.com/token`. Pero si tu API estuviera ubicada en `https://example.com/api/v1/`, entonces se referiría a `https://example.com/api/v1/token`.
 
-Usar una URL relativa es importante para asegurarse de que tu aplicación siga funcionando incluso en un caso de uso avanzado como [Detrás de un Proxy](../../advanced/behind-a-proxy.md){.internal-link target=_blank}.
+Usar una URL relativa es importante para asegurarse de que tu aplicación siga funcionando incluso en un caso de uso avanzado como [Detrás de un Proxy](../../advanced/behind-a-proxy.md).
 
 ///
 
 Este parámetro no crea ese endpoint / *path operation*, pero declara que la URL `/token` será la que el cliente deberá usar para obtener el token. Esa información se usa en OpenAPI, y luego en los sistemas de documentación interactiva del API.
 
-Pronto también crearemos la verdadera *path operation*.
+Pronto también crearemos la path operation real.
 
-/// info | Información
+/// note | Nota
 
 Si eres un "Pythonista" muy estricto, tal vez no te guste el estilo del nombre del parámetro `tokenUrl` en lugar de `token_url`.
 
@@ -166,25 +166,25 @@ oauth2_scheme(some, parameters)
 
 Así que, puede usarse con `Depends`.
 
-### Úsalo
+### Úsalo { #use-it }
 
 Ahora puedes pasar ese `oauth2_scheme` en una dependencia con `Depends`.
 
-{* ../../docs_src/security/tutorial001_an_py39.py hl[12] *}
+{* ../../docs_src/security/tutorial001.py hl[12] *}
 
 Esta dependencia proporcionará un `str` que se asigna al parámetro `token` de la *path operation function*.
 
-**FastAPI** sabrá que puede usar esta dependencia para definir un "security scheme" en el esquema OpenAPI (y en los docs automáticos del API).
+**FastAPI** sabrá que puede usar esta dependencia para definir un "security scheme" en el esquema OpenAPI (y en la documentación automática de la API).
 
-/// info | Detalles técnicos
+/// note | Detalles técnicos
 
 **FastAPI** sabrá que puede usar la clase `OAuth2PasswordBearer` (declarada en una dependencia) para definir el esquema de seguridad en OpenAPI porque hereda de `fastapi.security.oauth2.OAuth2`, que a su vez hereda de `fastapi.security.base.SecurityBase`.
 
-Todas las utilidades de seguridad que se integran con OpenAPI (y los docs automáticos del API) heredan de `SecurityBase`, así es como **FastAPI** puede saber cómo integrarlas en OpenAPI.
+Todas las utilidades de seguridad que se integran con OpenAPI (y la documentación automática de la API) heredan de `SecurityBase`, así es como **FastAPI** puede saber cómo integrarlas en OpenAPI.
 
 ///
 
-## Lo que hace
+## Lo que hace { #what-it-does }
 
 Irá y buscará en el request ese header `Authorization`, verificará si el valor es `Bearer ` más algún token, y devolverá el token como un `str`.
 
@@ -198,6 +198,6 @@ Puedes probarlo ya en los docs interactivos:
 
 Todavía no estamos verificando la validez del token, pero ya es un comienzo.
 
-## Resumen
+## Resumen { #recap }
 
 Así que, en solo 3 o 4 líneas adicionales, ya tienes alguna forma primitiva de seguridad.

@@ -1,8 +1,8 @@
-# Metadata y URLs de Docs
+# Metadata y URLs de documentación { #metadata-and-docs-urls }
 
 Puedes personalizar varias configuraciones de metadata en tu aplicación **FastAPI**.
 
-## Metadata para la API
+## Metadata para la API { #metadata-for-api }
 
 Puedes establecer los siguientes campos que se usan en la especificación OpenAPI y en las interfaces automáticas de documentación de la API:
 
@@ -11,10 +11,10 @@ Puedes establecer los siguientes campos que se usan en la especificación OpenAP
 | `title` | `str` | El título de la API. |
 | `summary` | `str` | Un resumen corto de la API. <small>Disponible desde OpenAPI 3.1.0, FastAPI 0.99.0.</small> |
 | `description` | `str` | Una breve descripción de la API. Puede usar Markdown. |
-| `version` | `string` | La versión de la API. Esta es la versión de tu propia aplicación, no de OpenAPI. Por ejemplo, `2.5.0`. |
+| `version` | `str` | La versión de la API. Esta es la versión de tu propia aplicación, no de OpenAPI. Por ejemplo, `2.5.0`. |
 | `terms_of_service` | `str` | Una URL a los Términos de Servicio para la API. Si se proporciona, debe ser una URL. |
 | `contact` | `dict` | La información de contacto para la API expuesta. Puede contener varios campos. <details><summary><code>contact</code> fields</summary><table><thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>str</code></td><td>El nombre identificativo de la persona/organización de contacto.</td></tr><tr><td><code>url</code></td><td><code>str</code></td><td>La URL que apunta a la información de contacto. DEBE tener el formato de una URL.</td></tr><tr><td><code>email</code></td><td><code>str</code></td><td>La dirección de correo electrónico de la persona/organización de contacto. DEBE tener el formato de una dirección de correo.</td></tr></tbody></table></details> |
-| `license_info` | `dict` | La información de la licencia para la API expuesta. Puede contener varios campos. <details><summary><code>license_info</code> fields</summary><table><thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>str</code></td><td><strong>REQUERIDO</strong> (si se establece un <code>license_info</code>). El nombre de la licencia utilizada para la API.</td></tr><tr><td><code>identifier</code></td><td><code>str</code></td><td>Una expresión de licencia <a href="https://spdx.org/licenses/" class="external-link" target="_blank">SPDX</a> para la API. El campo <code>identifier</code> es mutuamente excluyente del campo <code>url</code>. <small>Disponible desde OpenAPI 3.1.0, FastAPI 0.99.0.</small></td></tr><tr><td><code>url</code></td><td><code>str</code></td><td>Una URL a la licencia utilizada para la API. DEBE tener el formato de una URL.</td></tr></tbody></table></details> |
+| `license_info` | `dict` | La información de la licencia para la API expuesta. Puede contener varios campos. <details><summary><code>license_info</code> fields</summary><table><thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>str</code></td><td><strong>REQUERIDO</strong> (si se establece un <code>license_info</code>). El nombre de la licencia utilizada para la API.</td></tr><tr><td><code>identifier</code></td><td><code>str</code></td><td>Una expresión de licencia [SPDX](https://spdx.org/licenses/) para la API. El campo <code>identifier</code> es mutuamente excluyente del campo <code>url</code>. <small>Disponible desde OpenAPI 3.1.0, FastAPI 0.99.0.</small></td></tr><tr><td><code>url</code></td><td><code>str</code></td><td>Una URL a la licencia utilizada para la API. DEBE tener el formato de una URL.</td></tr></tbody></table></details> |
 
 Puedes configurarlos de la siguiente manera:
 
@@ -30,7 +30,7 @@ Con esta configuración, la documentación automática de la API se vería así:
 
 <img src="/img/tutorial/metadata/image01.png">
 
-## Identificador de licencia
+## Identificador de licencia { #license-identifier }
 
 Desde OpenAPI 3.1.0 y FastAPI 0.99.0, también puedes establecer la `license_info` con un `identifier` en lugar de una `url`.
 
@@ -38,7 +38,7 @@ Por ejemplo:
 
 {* ../../docs_src/metadata/tutorial001_1.py hl[31] *}
 
-## Metadata para etiquetas
+## Metadata para etiquetas { #metadata-for-tags }
 
 También puedes agregar metadata adicional para las diferentes etiquetas usadas para agrupar tus path operations con el parámetro `openapi_tags`.
 
@@ -52,7 +52,7 @@ Cada diccionario puede contener:
     * `description`: un `str` con una breve descripción para la documentación externa.
     * `url` (**requerido**): un `str` con la URL para la documentación externa.
 
-### Crear metadata para etiquetas
+### Crear metadata para etiquetas { #create-metadata-for-tags }
 
 Probemos eso en un ejemplo con etiquetas para `users` y `items`.
 
@@ -68,31 +68,31 @@ No tienes que agregar metadata para todas las etiquetas que uses.
 
 ///
 
-### Usar tus etiquetas
+### Usar tus etiquetas { #use-your-tags }
 
 Usa el parámetro `tags` con tus *path operations* (y `APIRouter`s) para asignarlas a diferentes etiquetas:
 
 {* ../../docs_src/metadata/tutorial004.py hl[21,26] *}
 
-/// info | Información
+/// note | Nota
 
-Lee más sobre etiquetas en [Configuración de Path Operation](path-operation-configuration.md#tags){.internal-link target=_blank}.
+Lee más sobre etiquetas en [Configuración de Path Operation](path-operation-configuration.md#tags).
 
 ///
 
-### Revisa la documentación
+### Revisa la documentación { #check-the-docs }
 
 Ahora, si revisas la documentación, mostrará toda la metadata adicional:
 
 <img src="/img/tutorial/metadata/image02.png">
 
-### Orden de las etiquetas
+### Orden de las etiquetas { #order-of-tags }
 
 El orden de cada diccionario de metadata de etiqueta también define el orden mostrado en la interfaz de documentación.
 
 Por ejemplo, aunque `users` iría después de `items` en orden alfabético, se muestra antes porque agregamos su metadata como el primer diccionario en la list.
 
-## URL de OpenAPI
+## URL de OpenAPI { #openapi-url }
 
 Por defecto, el esquema OpenAPI se sirve en `/openapi.json`.
 
@@ -104,7 +104,7 @@ Por ejemplo, para configurarlo para que se sirva en `/api/v1/openapi.json`:
 
 Si quieres deshabilitar el esquema OpenAPI completamente, puedes establecer `openapi_url=None`, eso también deshabilitará las interfaces de usuario de documentación que lo usan.
 
-## URLs de Docs
+## URLs de documentación { #docs-urls }
 
 Puedes configurar las dos interfaces de usuario de documentación incluidas:
 

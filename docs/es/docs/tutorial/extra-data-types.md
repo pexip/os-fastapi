@@ -1,4 +1,5 @@
-# Tipos de Datos Extra
+# Tipos de Datos Extra { #extra-data-types }
+
 
 Hasta ahora, has estado usando tipos de datos comunes, como:
 
@@ -17,7 +18,7 @@ Y seguirás teniendo las mismas funcionalidades como hasta ahora:
 * Validación de datos.
 * Anotación y documentación automática.
 
-## Otros tipos de datos
+## Otros tipos de datos { #other-data-types }
 
 Aquí hay algunos de los tipos de datos adicionales que puedes usar:
 
@@ -36,7 +37,7 @@ Aquí hay algunos de los tipos de datos adicionales que puedes usar:
 * `datetime.timedelta`:
     * Un `datetime.timedelta` de Python.
     * En requests y responses se representará como un `float` de segundos totales.
-    * Pydantic también permite representarlo como una "codificación de diferencia horaria ISO 8601", <a href="https://docs.pydantic.dev/latest/concepts/serialization/#custom-serializers" class="external-link" target="_blank">consulta la documentación para más información</a>.
+    * Pydantic también permite representarlo como una "codificación de diferencia horaria ISO 8601", [consulta la documentación para más información](https://pydantic.dev/docs/validation/latest/concepts/serialization/#custom-serializers).
 * `frozenset`:
     * En requests y responses, tratado igual que un `set`:
         * En requests, se leerá una list, eliminando duplicados y convirtiéndola en un `set`.
@@ -45,18 +46,18 @@ Aquí hay algunos de los tipos de datos adicionales que puedes usar:
 * `bytes`:
     * `bytes` estándar de Python.
     * En requests y responses se tratará como `str`.
-    * El esquema generado especificará que es un `str` con "binary" como "format".
+    * El esquema generado especificará que es un `str` con `binary` como "format".
 * `Decimal`:
     * `Decimal` estándar de Python.
     * En requests y responses, manejado igual que un `float`.
-* Puedes revisar todos los tipos de datos válidos de Pydantic aquí: <a href="https://docs.pydantic.dev/latest/usage/types/types/" class="external-link" target="_blank">Tipos de datos de Pydantic</a>.
+* Puedes revisar todos los tipos de datos válidos de Pydantic aquí: [Tipos de datos de Pydantic](https://pydantic.dev/docs/validation/latest/concepts/types/).
 
-## Ejemplo
+## Ejemplo { #example }
 
 Aquí tienes un ejemplo de una *path operation* con parámetros usando algunos de los tipos anteriores.
 
-{* ../../docs_src/extra_data_types/tutorial001_an_py310.py hl[1,3,12:16] *}
+{* ../../docs_src/extra_data_types/tutorial001.py hl[1,3,12:16] *}
 
 Nota que los parámetros dentro de la función tienen su tipo de dato natural, y puedes, por ejemplo, realizar manipulaciones de fechas normales, como:
 
-{* ../../docs_src/extra_data_types/tutorial001_an_py310.py hl[18:19] *}
+{* ../../docs_src/extra_data_types/tutorial001.py hl[18:19] *}

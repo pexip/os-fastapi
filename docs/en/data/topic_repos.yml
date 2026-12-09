@@ -1,495 +1,496 @@
+repos:
+- name: headroom
+  html_url: https://github.com/headroomlabs-ai/headroom
+  stars: 78507
+  owner_login: headroomlabs-ai
+  owner_html_url: https://github.com/headroomlabs-ai
 - name: full-stack-fastapi-template
   html_url: https://github.com/fastapi/full-stack-fastapi-template
-  stars: 37341
+  stars: 46136
   owner_login: fastapi
   owner_html_url: https://github.com/fastapi
 - name: Hello-Python
   html_url: https://github.com/mouredev/Hello-Python
-  stars: 31799
+  stars: 37941
   owner_login: mouredev
   owner_html_url: https://github.com/mouredev
 - name: serve
   html_url: https://github.com/jina-ai/serve
-  stars: 21721
+  stars: 21851
   owner_login: jina-ai
   owner_html_url: https://github.com/jina-ai
 - name: HivisionIDPhotos
   html_url: https://github.com/Zeyi-Lin/HivisionIDPhotos
-  stars: 19114
+  stars: 21686
   owner_login: Zeyi-Lin
   owner_html_url: https://github.com/Zeyi-Lin
-- name: sqlmodel
-  html_url: https://github.com/fastapi/sqlmodel
-  stars: 16678
-  owner_login: fastapi
-  owner_html_url: https://github.com/fastapi
 - name: Douyin_TikTok_Download_API
   html_url: https://github.com/Evil0ctal/Douyin_TikTok_Download_API
-  stars: 14126
+  stars: 21044
   owner_login: Evil0ctal
   owner_html_url: https://github.com/Evil0ctal
+- name: sqlmodel
+  html_url: https://github.com/fastapi/sqlmodel
+  stars: 18521
+  owner_login: fastapi
+  owner_html_url: https://github.com/fastapi
 - name: fastapi-best-practices
   html_url: https://github.com/zhanymkanov/fastapi-best-practices
-  stars: 13189
+  stars: 18279
   owner_login: zhanymkanov
   owner_html_url: https://github.com/zhanymkanov
-- name: awesome-fastapi
-  html_url: https://github.com/mjhea0/awesome-fastapi
-  stars: 10264
-  owner_login: mjhea0
-  owner_html_url: https://github.com/mjhea0
-- name: fastapi_mcp
-  html_url: https://github.com/tadata-org/fastapi_mcp
-  stars: 9964
-  owner_login: tadata-org
-  owner_html_url: https://github.com/tadata-org
-- name: FastUI
-  html_url: https://github.com/pydantic/FastUI
-  stars: 8861
-  owner_login: pydantic
-  owner_html_url: https://github.com/pydantic
+- name: machine-learning-zoomcamp
+  html_url: https://github.com/DataTalksClub/machine-learning-zoomcamp
+  stars: 14899
+  owner_login: DataTalksClub
+  owner_html_url: https://github.com/DataTalksClub
 - name: XHS-Downloader
   html_url: https://github.com/JoeanAmier/XHS-Downloader
-  stars: 8576
+  stars: 13178
   owner_login: JoeanAmier
   owner_html_url: https://github.com/JoeanAmier
-- name: SurfSense
-  html_url: https://github.com/MODSetter/SurfSense
-  stars: 7421
-  owner_login: MODSetter
-  owner_html_url: https://github.com/MODSetter
-- name: FileCodeBox
-  html_url: https://github.com/vastsa/FileCodeBox
-  stars: 7179
-  owner_login: vastsa
-  owner_html_url: https://github.com/vastsa
+- name: fastapi_mcp
+  html_url: https://github.com/tadata-org/fastapi_mcp
+  stars: 12023
+  owner_login: tadata-org
+  owner_html_url: https://github.com/tadata-org
+- name: peewee
+  html_url: https://github.com/coleifer/peewee
+  stars: 12003
+  owner_login: coleifer
+  owner_html_url: https://github.com/coleifer
+- name: awesome-fastapi
+  html_url: https://github.com/mjhea0/awesome-fastapi
+  stars: 11764
+  owner_login: mjhea0
+  owner_html_url: https://github.com/mjhea0
+- name: WhisperLiveKit
+  html_url: https://github.com/QuentinFuxa/WhisperLiveKit
+  stars: 11198
+  owner_login: QuentinFuxa
+  owner_html_url: https://github.com/QuentinFuxa
 - name: polar
   html_url: https://github.com/polarsource/polar
-  stars: 7106
+  stars: 10451
   owner_login: polarsource
   owner_html_url: https://github.com/polarsource
-- name: nonebot2
-  html_url: https://github.com/nonebot/nonebot2
-  stars: 6998
-  owner_login: nonebot
-  owner_html_url: https://github.com/nonebot
+- name: pycaret
+  html_url: https://github.com/pycaret/pycaret
+  stars: 9858
+  owner_login: pycaret
+  owner_html_url: https://github.com/pycaret
+- name: FastUI
+  html_url: https://github.com/pydantic/FastUI
+  stars: 8926
+  owner_login: pydantic
+  owner_html_url: https://github.com/pydantic
+- name: FileCodeBox
+  html_url: https://github.com/vastsa/FileCodeBox
+  stars: 8692
+  owner_login: vastsa
+  owner_html_url: https://github.com/vastsa
 - name: hatchet
   html_url: https://github.com/hatchet-dev/hatchet
-  stars: 5978
+  stars: 8211
   owner_login: hatchet-dev
   owner_html_url: https://github.com/hatchet-dev
-- name: serge
-  html_url: https://github.com/serge-chat/serge
-  stars: 5751
-  owner_login: serge-chat
-  owner_html_url: https://github.com/serge-chat
+- name: nonebot2
+  html_url: https://github.com/nonebot/nonebot2
+  stars: 7777
+  owner_login: nonebot
+  owner_html_url: https://github.com/nonebot
+- name: Yuxi
+  html_url: https://github.com/xerrors/Yuxi
+  stars: 7564
+  owner_login: xerrors
+  owner_html_url: https://github.com/xerrors
+- name: dramaclaw
+  html_url: https://github.com/dramaclaw/dramaclaw
+  stars: 6838
+  owner_login: dramaclaw
+  owner_html_url: https://github.com/dramaclaw
+- name: tick-stock-panel
+  html_url: https://github.com/shy3130/tick-stock-panel
+  stars: 6719
+  owner_login: shy3130
+  owner_html_url: https://github.com/shy3130
 - name: fastapi-users
   html_url: https://github.com/fastapi-users/fastapi-users
-  stars: 5517
+  stars: 6258
   owner_login: fastapi-users
   owner_html_url: https://github.com/fastapi-users
+- name: YouDub-webui
+  html_url: https://github.com/liuzhao1225/YouDub-webui
+  stars: 5784
+  owner_login: liuzhao1225
+  owner_html_url: https://github.com/liuzhao1225
+- name: OpenExecutive
+  html_url: https://github.com/SenteLabsAI/OpenExecutive
+  stars: 5716
+  owner_login: SenteLabsAI
+  owner_html_url: https://github.com/SenteLabsAI
+- name: serge
+  html_url: https://github.com/serge-chat/serge
+  stars: 5696
+  owner_login: serge-chat
+  owner_html_url: https://github.com/serge-chat
+- name: Kokoro-FastAPI
+  html_url: https://github.com/remsky/Kokoro-FastAPI
+  stars: 5623
+  owner_login: remsky
+  owner_html_url: https://github.com/remsky
+- name: AutoSwarm-Shadow-Adapter
+  html_url: https://github.com/AhmadHassan-BTed/AutoSwarm-Shadow-Adapter
+  stars: 4925
+  owner_login: AhmadHassan-BTed
+  owner_html_url: https://github.com/AhmadHassan-BTed
+- name: devpush
+  html_url: https://github.com/hunvreus/devpush
+  stars: 4780
+  owner_login: hunvreus
+  owner_html_url: https://github.com/hunvreus
+- name: mcp-context-forge
+  html_url: https://github.com/IBM/mcp-context-forge
+  stars: 4735
+  owner_login: IBM
+  owner_html_url: https://github.com/IBM
 - name: strawberry
   html_url: https://github.com/strawberry-graphql/strawberry
-  stars: 4392
+  stars: 4725
   owner_login: strawberry-graphql
   owner_html_url: https://github.com/strawberry-graphql
-- name: chatgpt-web-share
-  html_url: https://github.com/chatpire/chatgpt-web-share
-  stars: 4305
-  owner_login: chatpire
-  owner_html_url: https://github.com/chatpire
+- name: logfire
+  html_url: https://github.com/pydantic/logfire
+  stars: 4528
+  owner_login: pydantic
+  owner_html_url: https://github.com/pydantic
+- name: huma
+  html_url: https://github.com/danielgtaylor/huma
+  stars: 4510
+  owner_login: danielgtaylor
+  owner_html_url: https://github.com/danielgtaylor
 - name: poem
   html_url: https://github.com/poem-web/poem
-  stars: 4157
+  stars: 4462
   owner_login: poem-web
   owner_html_url: https://github.com/poem-web
 - name: dynaconf
   html_url: https://github.com/dynaconf/dynaconf
-  stars: 4112
+  stars: 4337
   owner_login: dynaconf
   owner_html_url: https://github.com/dynaconf
+- name: RVG
+  html_url: https://github.com/arvin341az-glitch/RVG
+  stars: 4315
+  owner_login: arvin341az-glitch
+  owner_html_url: https://github.com/arvin341az-glitch
+- name: chatgpt-web-share
+  html_url: https://github.com/chatpire/chatgpt-web-share
+  stars: 4269
+  owner_login: chatpire
+  owner_html_url: https://github.com/chatpire
 - name: atrilabs-engine
   html_url: https://github.com/Atri-Labs/atrilabs-engine
-  stars: 4104
+  stars: 4062
   owner_login: Atri-Labs
   owner_html_url: https://github.com/Atri-Labs
-- name: Kokoro-FastAPI
-  html_url: https://github.com/remsky/Kokoro-FastAPI
-  stars: 3569
-  owner_login: remsky
-  owner_html_url: https://github.com/remsky
+- name: datamodel-code-generator
+  html_url: https://github.com/datamodel-code-generator/datamodel-code-generator
+  stars: 4048
+  owner_login: datamodel-code-generator
+  owner_html_url: https://github.com/datamodel-code-generator
 - name: LitServe
   html_url: https://github.com/Lightning-AI/LitServe
-  stars: 3531
+  stars: 3973
   owner_login: Lightning-AI
   owner_html_url: https://github.com/Lightning-AI
-- name: logfire
-  html_url: https://github.com/pydantic/logfire
-  stars: 3510
-  owner_login: pydantic
-  owner_html_url: https://github.com/pydantic
-- name: datamodel-code-generator
-  html_url: https://github.com/koxudaxi/datamodel-code-generator
-  stars: 3425
-  owner_login: koxudaxi
-  owner_html_url: https://github.com/koxudaxi
-- name: farfalle
-  html_url: https://github.com/rashadphz/farfalle
-  stars: 3420
-  owner_login: rashadphz
-  owner_html_url: https://github.com/rashadphz
-- name: fastapi-admin
-  html_url: https://github.com/fastapi-admin/fastapi-admin
-  stars: 3417
-  owner_login: fastapi-admin
-  owner_html_url: https://github.com/fastapi-admin
-- name: huma
-  html_url: https://github.com/danielgtaylor/huma
-  stars: 3351
-  owner_login: danielgtaylor
-  owner_html_url: https://github.com/danielgtaylor
 - name: tracecat
   html_url: https://github.com/TracecatHQ/tracecat
-  stars: 3213
+  stars: 3880
   owner_login: TracecatHQ
   owner_html_url: https://github.com/TracecatHQ
+- name: fastapi-admin
+  html_url: https://github.com/fastapi-admin/fastapi-admin
+  stars: 3828
+  owner_login: fastapi-admin
+  owner_html_url: https://github.com/fastapi-admin
+- name: mirage
+  html_url: https://github.com/strukto-ai/mirage
+  stars: 3760
+  owner_login: strukto-ai
+  owner_html_url: https://github.com/strukto-ai
+- name: farfalle
+  html_url: https://github.com/rashadphz/farfalle
+  stars: 3544
+  owner_login: rashadphz
+  owner_html_url: https://github.com/rashadphz
+- name: codex-lb
+  html_url: https://github.com/Soju06/codex-lb
+  stars: 3411
+  owner_login: Soju06
+  owner_html_url: https://github.com/Soju06
+- name: any-auto-register
+  html_url: https://github.com/lxf746/any-auto-register
+  stars: 3409
+  owner_login: lxf746
+  owner_html_url: https://github.com/lxf746
 - name: opyrator
   html_url: https://github.com/ml-tooling/opyrator
-  stars: 3131
+  stars: 3138
   owner_login: ml-tooling
   owner_html_url: https://github.com/ml-tooling
 - name: docarray
   html_url: https://github.com/docarray/docarray
-  stars: 3098
+  stars: 3125
   owner_login: docarray
   owner_html_url: https://github.com/docarray
 - name: fastapi-realworld-example-app
   html_url: https://github.com/nsidnev/fastapi-realworld-example-app
-  stars: 2925
+  stars: 3100
   owner_login: nsidnev
   owner_html_url: https://github.com/nsidnev
 - name: uvicorn-gunicorn-fastapi-docker
   html_url: https://github.com/tiangolo/uvicorn-gunicorn-fastapi-docker
-  stars: 2796
+  stars: 2915
   owner_login: tiangolo
   owner_html_url: https://github.com/tiangolo
-- name: best-of-web-python
-  html_url: https://github.com/ml-tooling/best-of-web-python
-  stars: 2583
-  owner_login: ml-tooling
-  owner_html_url: https://github.com/ml-tooling
-- name: RasaGPT
-  html_url: https://github.com/paulpierre/RasaGPT
-  stars: 2438
-  owner_login: paulpierre
-  owner_html_url: https://github.com/paulpierre
-- name: fastapi-react
-  html_url: https://github.com/Buuntu/fastapi-react
-  stars: 2432
-  owner_login: Buuntu
-  owner_html_url: https://github.com/Buuntu
+- name: NoteDiscovery
+  html_url: https://github.com/gamosoft/NoteDiscovery
+  stars: 2863
+  owner_login: gamosoft
+  owner_html_url: https://github.com/gamosoft
+- name: sqladmin
+  html_url: https://github.com/smithyhq/sqladmin
+  stars: 2850
+  owner_login: smithyhq
+  owner_html_url: https://github.com/smithyhq
 - name: FastAPI-template
   html_url: https://github.com/s3rius/FastAPI-template
-  stars: 2388
+  stars: 2835
   owner_login: s3rius
   owner_html_url: https://github.com/s3rius
-- name: sqladmin
-  html_url: https://github.com/aminalaee/sqladmin
-  stars: 2323
-  owner_login: aminalaee
-  owner_html_url: https://github.com/aminalaee
-- name: nextpy
-  html_url: https://github.com/dot-agent/nextpy
-  stars: 2314
-  owner_login: dot-agent
-  owner_html_url: https://github.com/dot-agent
-- name: mcp-context-forge
-  html_url: https://github.com/IBM/mcp-context-forge
-  stars: 2236
-  owner_login: IBM
-  owner_html_url: https://github.com/IBM
-- name: 30-Days-of-Python
-  html_url: https://github.com/codingforentrepreneurs/30-Days-of-Python
-  stars: 2196
-  owner_login: codingforentrepreneurs
-  owner_html_url: https://github.com/codingforentrepreneurs
+- name: creatorhub
+  html_url: https://github.com/3441293738/creatorhub
+  stars: 2794
+  owner_login: '3441293738'
+  owner_html_url: https://github.com/3441293738
+- name: best-of-web-python
+  html_url: https://github.com/ml-tooling/best-of-web-python
+  stars: 2774
+  owner_login: ml-tooling
+  owner_html_url: https://github.com/ml-tooling
+- name: open-wearables
+  html_url: https://github.com/the-momentum/open-wearables
+  stars: 2741
+  owner_login: the-momentum
+  owner_html_url: https://github.com/the-momentum
+- name: fastapi-langgraph-agent-production-ready-template
+  html_url: https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template
+  stars: 2723
+  owner_login: wassim249
+  owner_html_url: https://github.com/wassim249
 - name: supabase-py
   html_url: https://github.com/supabase/supabase-py
-  stars: 2194
+  stars: 2621
   owner_login: supabase
   owner_html_url: https://github.com/supabase
+- name: fastapi-best-architecture
+  html_url: https://github.com/fastapi-practices/fastapi-best-architecture
+  stars: 2602
+  owner_login: fastapi-practices
+  owner_html_url: https://github.com/fastapi-practices
+- name: fastapi-react
+  html_url: https://github.com/Buuntu/fastapi-react
+  stars: 2592
+  owner_login: Buuntu
+  owner_html_url: https://github.com/Buuntu
+- name: 30-Days-of-Python
+  html_url: https://github.com/codingforentrepreneurs/30-Days-of-Python
+  stars: 2540
+  owner_login: codingforentrepreneurs
+  owner_html_url: https://github.com/codingforentrepreneurs
+- name: AIstudioProxyAPI
+  html_url: https://github.com/CJackHwang/AIstudioProxyAPI
+  stars: 2522
+  owner_login: CJackHwang
+  owner_html_url: https://github.com/CJackHwang
+- name: RasaGPT
+  html_url: https://github.com/paulpierre/RasaGPT
+  stars: 2460
+  owner_login: paulpierre
+  owner_html_url: https://github.com/paulpierre
+- name: nextpy
+  html_url: https://github.com/dot-agent/nextpy
+  stars: 2350
+  owner_login: dot-agent
+  owner_html_url: https://github.com/dot-agent
+- name: kiro-gateway
+  html_url: https://github.com/jwadow/kiro-gateway
+  stars: 2343
+  owner_login: jwadow
+  owner_html_url: https://github.com/jwadow
+- name: PanWatch
+  html_url: https://github.com/TNT-Likely/PanWatch
+  stars: 2330
+  owner_login: TNT-Likely
+  owner_html_url: https://github.com/TNT-Likely
 - name: langserve
   html_url: https://github.com/langchain-ai/langserve
-  stars: 2157
+  stars: 2323
   owner_login: langchain-ai
   owner_html_url: https://github.com/langchain-ai
 - name: fastapi-utils
   html_url: https://github.com/fastapiutils/fastapi-utils
-  stars: 2155
+  stars: 2306
   owner_login: fastapiutils
   owner_html_url: https://github.com/fastapiutils
+- name: vue-fastapi-admin
+  html_url: https://github.com/mizhexiaoxiao/vue-fastapi-admin
+  stars: 2285
+  owner_login: mizhexiaoxiao
+  owner_html_url: https://github.com/mizhexiaoxiao
+- name: workbuddy-manager
+  html_url: https://github.com/ithtelab/workbuddy-manager
+  stars: 2246
+  owner_login: ithtelab
+  owner_html_url: https://github.com/ithtelab
 - name: solara
   html_url: https://github.com/widgetti/solara
-  stars: 2083
+  stars: 2181
   owner_login: widgetti
   owner_html_url: https://github.com/widgetti
 - name: mangum
   html_url: https://github.com/Kludex/mangum
-  stars: 1969
+  stars: 2146
   owner_login: Kludex
   owner_html_url: https://github.com/Kludex
-- name: Yuxi-Know
-  html_url: https://github.com/xerrors/Yuxi-Know
-  stars: 1849
-  owner_login: xerrors
-  owner_html_url: https://github.com/xerrors
-- name: python-week-2022
-  html_url: https://github.com/rochacbruno/python-week-2022
-  stars: 1817
-  owner_login: rochacbruno
-  owner_html_url: https://github.com/rochacbruno
-- name: agentkit
-  html_url: https://github.com/BCG-X-Official/agentkit
-  stars: 1779
-  owner_login: BCG-X-Official
-  owner_html_url: https://github.com/BCG-X-Official
-- name: manage-fastapi
-  html_url: https://github.com/ycd/manage-fastapi
-  stars: 1770
-  owner_login: ycd
-  owner_html_url: https://github.com/ycd
-- name: ormar
-  html_url: https://github.com/collerek/ormar
-  stars: 1766
-  owner_login: collerek
-  owner_html_url: https://github.com/collerek
-- name: piccolo
-  html_url: https://github.com/piccolo-orm/piccolo
-  stars: 1673
-  owner_login: piccolo-orm
-  owner_html_url: https://github.com/piccolo-orm
-- name: openapi-python-client
-  html_url: https://github.com/openapi-generators/openapi-python-client
-  stars: 1667
-  owner_login: openapi-generators
-  owner_html_url: https://github.com/openapi-generators
-- name: langchain-serve
-  html_url: https://github.com/jina-ai/langchain-serve
-  stars: 1632
-  owner_login: jina-ai
-  owner_html_url: https://github.com/jina-ai
-- name: fastapi-cache
-  html_url: https://github.com/long2ice/fastapi-cache
-  stars: 1628
-  owner_login: long2ice
-  owner_html_url: https://github.com/long2ice
-- name: termpair
-  html_url: https://github.com/cs01/termpair
-  stars: 1622
-  owner_login: cs01
-  owner_html_url: https://github.com/cs01
-- name: vue-fastapi-admin
-  html_url: https://github.com/mizhexiaoxiao/vue-fastapi-admin
-  stars: 1591
-  owner_login: mizhexiaoxiao
-  owner_html_url: https://github.com/mizhexiaoxiao
-- name: slowapi
-  html_url: https://github.com/laurentS/slowapi
-  stars: 1580
-  owner_login: laurentS
-  owner_html_url: https://github.com/laurentS
-- name: coronavirus-tracker-api
-  html_url: https://github.com/ExpDev07/coronavirus-tracker-api
-  stars: 1578
-  owner_login: ExpDev07
-  owner_html_url: https://github.com/ExpDev07
-- name: fastapi-crudrouter
-  html_url: https://github.com/awtkns/fastapi-crudrouter
-  stars: 1531
-  owner_login: awtkns
-  owner_html_url: https://github.com/awtkns
-- name: awesome-fastapi-projects
-  html_url: https://github.com/Kludex/awesome-fastapi-projects
-  stars: 1473
-  owner_login: Kludex
-  owner_html_url: https://github.com/Kludex
+- name: open-agent-email
+  html_url: https://github.com/Anil-matcha/open-agent-email
+  stars: 2120
+  owner_login: Anil-matcha
+  owner_html_url: https://github.com/Anil-matcha
 - name: FastAPI-boilerplate
   html_url: https://github.com/benavlabs/FastAPI-boilerplate
-  stars: 1432
+  stars: 2103
   owner_login: benavlabs
   owner_html_url: https://github.com/benavlabs
-- name: fastapi-pagination
-  html_url: https://github.com/uriyyo/fastapi-pagination
-  stars: 1428
-  owner_login: uriyyo
-  owner_html_url: https://github.com/uriyyo
-- name: awesome-python-resources
-  html_url: https://github.com/DjangoEx/awesome-python-resources
-  stars: 1413
-  owner_login: DjangoEx
-  owner_html_url: https://github.com/DjangoEx
+- name: xhs_ai_publisher
+  html_url: https://github.com/BetaStreetOmnis/xhs_ai_publisher
+  stars: 2094
+  owner_login: BetaStreetOmnis
+  owner_html_url: https://github.com/BetaStreetOmnis
+- name: slowapi
+  html_url: https://github.com/laurentS/slowapi
+  stars: 2070
+  owner_login: laurentS
+  owner_html_url: https://github.com/laurentS
+- name: openapi-python-client
+  html_url: https://github.com/openapi-generators/openapi-python-client
+  stars: 1999
+  owner_login: openapi-generators
+  owner_html_url: https://github.com/openapi-generators
+- name: full-stack-ai-agent-template
+  html_url: https://github.com/vstorm-co/full-stack-ai-agent-template
+  stars: 1963
+  owner_login: vstorm-co
+  owner_html_url: https://github.com/vstorm-co
+- name: piccolo
+  html_url: https://github.com/piccolo-orm/piccolo
+  stars: 1951
+  owner_login: piccolo-orm
+  owner_html_url: https://github.com/piccolo-orm
+- name: agentkit
+  html_url: https://github.com/BCG-X-Official/agentkit
+  stars: 1940
+  owner_login: BCG-X-Official
+  owner_html_url: https://github.com/BCG-X-Official
+- name: WebRPA
+  html_url: https://github.com/pmh1314520/WebRPA
+  stars: 1915
+  owner_login: pmh1314520
+  owner_html_url: https://github.com/pmh1314520
+- name: manage-fastapi
+  html_url: https://github.com/ycd/manage-fastapi
+  stars: 1903
+  owner_login: ycd
+  owner_html_url: https://github.com/ycd
+- name: FileSync
+  html_url: https://github.com/polius/FileSync
+  stars: 1878
+  owner_login: polius
+  owner_html_url: https://github.com/polius
+- name: fastapi-cache
+  html_url: https://github.com/long2ice/fastapi-cache
+  stars: 1865
+  owner_login: long2ice
+  owner_html_url: https://github.com/long2ice
+- name: ormar
+  html_url: https://github.com/ormar-orm/ormar
+  stars: 1799
+  owner_login: ormar-orm
+  owner_html_url: https://github.com/ormar-orm
+- name: python-week-2022
+  html_url: https://github.com/rochacbruno/python-week-2022
+  stars: 1792
+  owner_login: rochacbruno
+  owner_html_url: https://github.com/rochacbruno
+- name: termpair
+  html_url: https://github.com/cs01/termpair
+  stars: 1778
+  owner_login: cs01
+  owner_html_url: https://github.com/cs01
 - name: bracket
   html_url: https://github.com/evroon/bracket
-  stars: 1393
+  stars: 1751
   owner_login: evroon
   owner_html_url: https://github.com/evroon
-- name: fastapi-boilerplate
-  html_url: https://github.com/teamhide/fastapi-boilerplate
-  stars: 1385
-  owner_login: teamhide
-  owner_html_url: https://github.com/teamhide
-- name: budgetml
-  html_url: https://github.com/ebhy/budgetml
-  stars: 1345
-  owner_login: ebhy
-  owner_html_url: https://github.com/ebhy
-- name: fastapi-amis-admin
-  html_url: https://github.com/amisadmin/fastapi-amis-admin
-  stars: 1327
-  owner_login: amisadmin
-  owner_html_url: https://github.com/amisadmin
-- name: fastapi-tutorial
-  html_url: https://github.com/liaogx/fastapi-tutorial
-  stars: 1297
-  owner_login: liaogx
-  owner_html_url: https://github.com/liaogx
-- name: fastapi_best_architecture
-  html_url: https://github.com/fastapi-practices/fastapi_best_architecture
-  stars: 1242
-  owner_login: fastapi-practices
-  owner_html_url: https://github.com/fastapi-practices
-- name: fastapi-code-generator
-  html_url: https://github.com/koxudaxi/fastapi-code-generator
-  stars: 1241
-  owner_login: koxudaxi
-  owner_html_url: https://github.com/koxudaxi
+- name: yubal
+  html_url: https://github.com/guillevc/yubal
+  stars: 1740
+  owner_login: guillevc
+  owner_html_url: https://github.com/guillevc
+- name: fastapi-crudrouter
+  html_url: https://github.com/awtkns/fastapi-crudrouter
+  stars: 1698
+  owner_login: awtkns
+  owner_html_url: https://github.com/awtkns
+- name: fastapi-pagination
+  html_url: https://github.com/uriyyo/fastapi-pagination
+  stars: 1688
+  owner_login: uriyyo
+  owner_html_url: https://github.com/uriyyo
+- name: docling-api
+  html_url: https://github.com/drmingler/docling-api
+  stars: 1666
+  owner_login: drmingler
+  owner_html_url: https://github.com/drmingler
+- name: pixeltable
+  html_url: https://github.com/pixeltable/pixeltable
+  stars: 1651
+  owner_login: pixeltable
+  owner_html_url: https://github.com/pixeltable
+- name: langchain-serve
+  html_url: https://github.com/jina-ai/langchain-serve
+  stars: 1633
+  owner_login: jina-ai
+  owner_html_url: https://github.com/jina-ai
+- name: awesome-fastapi-projects
+  html_url: https://github.com/Kludex/awesome-fastapi-projects
+  stars: 1622
+  owner_login: Kludex
+  owner_html_url: https://github.com/Kludex
 - name: fastcrud
   html_url: https://github.com/benavlabs/fastcrud
-  stars: 1236
+  stars: 1599
   owner_login: benavlabs
   owner_html_url: https://github.com/benavlabs
-- name: prometheus-fastapi-instrumentator
-  html_url: https://github.com/trallnag/prometheus-fastapi-instrumentator
-  stars: 1217
-  owner_login: trallnag
-  owner_html_url: https://github.com/trallnag
-- name: bolt-python
-  html_url: https://github.com/slackapi/bolt-python
-  stars: 1209
-  owner_login: slackapi
-  owner_html_url: https://github.com/slackapi
-- name: bedrock-chat
-  html_url: https://github.com/aws-samples/bedrock-chat
-  stars: 1199
-  owner_login: aws-samples
-  owner_html_url: https://github.com/aws-samples
-- name: fastapi_production_template
-  html_url: https://github.com/zhanymkanov/fastapi_production_template
-  stars: 1182
-  owner_login: zhanymkanov
-  owner_html_url: https://github.com/zhanymkanov
-- name: langchain-extract
-  html_url: https://github.com/langchain-ai/langchain-extract
-  stars: 1162
-  owner_login: langchain-ai
-  owner_html_url: https://github.com/langchain-ai
-- name: fastapi-langgraph-agent-production-ready-template
-  html_url: https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template
-  stars: 1150
-  owner_login: wassim249
-  owner_html_url: https://github.com/wassim249
-- name: fastapi-alembic-sqlmodel-async
-  html_url: https://github.com/jonra1993/fastapi-alembic-sqlmodel-async
-  stars: 1145
-  owner_login: jonra1993
-  owner_html_url: https://github.com/jonra1993
-- name: odmantic
-  html_url: https://github.com/art049/odmantic
-  stars: 1130
-  owner_login: art049
-  owner_html_url: https://github.com/art049
-- name: restish
-  html_url: https://github.com/rest-sh/restish
-  stars: 1107
-  owner_login: rest-sh
-  owner_html_url: https://github.com/rest-sh
-- name: fastapi-scaff
-  html_url: https://github.com/atpuxiner/fastapi-scaff
-  stars: 1052
-  owner_login: atpuxiner
-  owner_html_url: https://github.com/atpuxiner
-- name: runhouse
-  html_url: https://github.com/run-house/runhouse
-  stars: 1043
-  owner_login: run-house
-  owner_html_url: https://github.com/run-house
-- name: flock
-  html_url: https://github.com/Onelevenvy/flock
-  stars: 1010
-  owner_login: Onelevenvy
-  owner_html_url: https://github.com/Onelevenvy
-- name: autollm
-  html_url: https://github.com/viddexa/autollm
-  stars: 995
-  owner_login: viddexa
-  owner_html_url: https://github.com/viddexa
-- name: lanarky
-  html_url: https://github.com/ajndkr/lanarky
-  stars: 994
-  owner_login: ajndkr
-  owner_html_url: https://github.com/ajndkr
-- name: authx
-  html_url: https://github.com/yezz123/authx
-  stars: 978
-  owner_login: yezz123
-  owner_html_url: https://github.com/yezz123
-- name: secure
-  html_url: https://github.com/TypeError/secure
-  stars: 942
-  owner_login: TypeError
-  owner_html_url: https://github.com/TypeError
-- name: titiler
-  html_url: https://github.com/developmentseed/titiler
-  stars: 940
-  owner_login: developmentseed
-  owner_html_url: https://github.com/developmentseed
-- name: energy-forecasting
-  html_url: https://github.com/iusztinpaul/energy-forecasting
-  stars: 937
-  owner_login: iusztinpaul
-  owner_html_url: https://github.com/iusztinpaul
-- name: langcorn
-  html_url: https://github.com/msoedov/langcorn
-  stars: 933
-  owner_login: msoedov
-  owner_html_url: https://github.com/msoedov
-- name: fastapi-do-zero
-  html_url: https://github.com/dunossauro/fastapi-do-zero
-  stars: 892
-  owner_login: dunossauro
-  owner_html_url: https://github.com/dunossauro
-- name: marker-api
-  html_url: https://github.com/adithya-s-k/marker-api
-  stars: 890
-  owner_login: adithya-s-k
-  owner_html_url: https://github.com/adithya-s-k
-- name: RuoYi-Vue3-FastAPI
-  html_url: https://github.com/insistence/RuoYi-Vue3-FastAPI
-  stars: 884
+- name: fim-one
+  html_url: https://github.com/fim-ai/fim-one
+  stars: 1586
+  owner_login: fim-ai
+  owner_html_url: https://github.com/fim-ai
+- name: RuoYi-FastAPI
+  html_url: https://github.com/insistence/RuoYi-FastAPI
+  stars: 1572
   owner_login: insistence
   owner_html_url: https://github.com/insistence
-- name: aktools
-  html_url: https://github.com/akfamily/aktools
-  stars: 880
-  owner_login: akfamily
-  owner_html_url: https://github.com/akfamily
-- name: fastapi-observability
-  html_url: https://github.com/blueswen/fastapi-observability
-  stars: 880
-  owner_login: blueswen
-  owner_html_url: https://github.com/blueswen
-- name: httpdbg
-  html_url: https://github.com/cle-b/httpdbg
-  stars: 876
-  owner_login: cle-b
-  owner_html_url: https://github.com/cle-b

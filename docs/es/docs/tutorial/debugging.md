@@ -1,21 +1,22 @@
-# Depuración
+# Depuración { #debugging }
+
 
 Puedes conectar el depurador en tu editor, por ejemplo con Visual Studio Code o PyCharm.
 
-## Llama a `uvicorn`
+## Llama a `uvicorn` { #call-uvicorn }
 
 En tu aplicación de FastAPI, importa y ejecuta `uvicorn` directamente:
 
 {* ../../docs_src/debugging/tutorial001.py hl[1,15] *}
 
-### Acerca de `__name__ == "__main__"`
+### Acerca de `__name__ == "__main__"` { #about-name-main }
 
 El objetivo principal de `__name__ == "__main__"` es tener algo de código que se ejecute cuando tu archivo es llamado con:
 
 <div class="termy">
 
 ```console
-$ python myapp.py
+$ uv run python myapp.py
 ```
 
 </div>
@@ -26,7 +27,7 @@ pero no es llamado cuando otro archivo lo importa, como en:
 from myapp import app
 ```
 
-#### Más detalles
+#### Más detalles { #more-details }
 
 Supongamos que tu archivo se llama `myapp.py`.
 
@@ -35,7 +36,7 @@ Si lo ejecutas con:
 <div class="termy">
 
 ```console
-$ python myapp.py
+$ uv run python myapp.py
 ```
 
 </div>
@@ -62,7 +63,7 @@ from myapp import app
 # Algún código adicional
 ```
 
-en ese caso, la variable creada automáticamente dentro de `myapp.py` no tendrá la variable `__name__` con un valor de `"__main__"`.
+en ese caso, la variable creada automáticamente `__name__` dentro de `myapp.py` no tendrá el valor `"__main__"`.
 
 Así que, la línea:
 
@@ -72,13 +73,13 @@ Así que, la línea:
 
 no se ejecutará.
 
-/// info | Información
+/// note | Nota
 
-Para más información, revisa <a href="https://docs.python.org/3/library/__main__.html" class="external-link" target="_blank">la documentación oficial de Python</a>.
+Para más información, revisa [la documentación oficial de Python](https://docs.python.org/3/library/__main__.html).
 
 ///
 
-## Ejecuta tu código con tu depurador
+## Ejecuta tu código con tu depurador { #run-your-code-with-your-debugger }
 
 Dado que estás ejecutando el servidor Uvicorn directamente desde tu código, puedes llamar a tu programa de Python (tu aplicación FastAPI) directamente desde el depurador.
 
@@ -88,7 +89,7 @@ Por ejemplo, en Visual Studio Code, puedes:
 
 * Ir al panel de "Debug".
 * "Add configuration...".
-* Seleccionar "Python".
+* Seleccionar "Python"
 * Ejecutar el depurador con la opción "`Python: Current File (Integrated Terminal)`".
 
 Luego, iniciará el servidor con tu código **FastAPI**, deteniéndose en tus puntos de interrupción, etc.

@@ -1,8 +1,8 @@
-# Simple OAuth2 con Password y Bearer
+# Simple OAuth2 con Password y Bearer { #simple-oauth2-with-password-and-bearer }
 
 Ahora vamos a construir a partir del capítulo anterior y agregar las partes faltantes para tener un flujo de seguridad completo.
 
-## Obtener el `username` y `password`
+## Obtén el `username` y `password` { #get-the-username-and-password }
 
 Vamos a usar las utilidades de seguridad de **FastAPI** para obtener el `username` y `password`.
 
@@ -18,7 +18,7 @@ Pero para la *path operation* de inicio de sesión, necesitamos usar estos nombr
 
 La especificación también establece que el `username` y `password` deben enviarse como form data (por lo que no hay JSON aquí).
 
-### `scope`
+### `scope` { #scope }
 
 La especificación también indica que el cliente puede enviar otro campo del formulario llamado "`scope`".
 
@@ -32,7 +32,7 @@ Normalmente se utilizan para declarar permisos de seguridad específicos, por ej
 * `instagram_basic` es usado por Facebook / Instagram.
 * `https://www.googleapis.com/auth/drive` es usado por Google.
 
-/// info | Información
+/// note | Nota
 
 En OAuth2 un "scope" es solo un string que declara un permiso específico requerido.
 
@@ -44,15 +44,15 @@ Para OAuth2 son solo strings.
 
 ///
 
-## Código para obtener el `username` y `password`
+## Código para obtener el `username` y `password` { #code-to-get-the-username-and-password }
 
 Ahora vamos a usar las utilidades proporcionadas por **FastAPI** para manejar esto.
 
-### `OAuth2PasswordRequestForm`
+### `OAuth2PasswordRequestForm` { #oauth2passwordrequestform }
 
 Primero, importa `OAuth2PasswordRequestForm`, y úsalo como una dependencia con `Depends` en la *path operation* para `/token`:
 
-{* ../../docs_src/security/tutorial003_an_py310.py hl[4,78] *}
+{* ../../docs_src/security/tutorial003.py hl[4,78] *}
 
 `OAuth2PasswordRequestForm` es una dependencia de clase que declara un body de formulario con:
 
@@ -72,7 +72,7 @@ Si necesitas imponerlo, utiliza `OAuth2PasswordRequestFormStrict` en lugar de `O
 * Un `client_id` opcional (no lo necesitamos para nuestro ejemplo).
 * Un `client_secret` opcional (no lo necesitamos para nuestro ejemplo).
 
-/// info | Información
+/// note | Nota
 
 `OAuth2PasswordRequestForm` no es una clase especial para **FastAPI** como lo es `OAuth2PasswordBearer`.
 
@@ -84,25 +84,25 @@ Pero como es un caso de uso común, se proporciona directamente por **FastAPI**,
 
 ///
 
-### Usa el form data
+### Usa el form data { #use-the-form-data }
 
 /// tip | Consejo
 
-La instance de la clase de dependencia `OAuth2PasswordRequestForm` no tendrá un atributo `scope` con el string largo separado por espacios, en su lugar, tendrá un atributo `scopes` con la lista real de strings para cada scope enviado.
+La instance de la clase de dependencia `OAuth2PasswordRequestForm` no tendrá un atributo `scope` con el string largo separado por espacios, en su lugar, tendrá un atributo `scopes` con la list real de strings para cada scope enviado.
 
 No estamos usando `scopes` en este ejemplo, pero la funcionalidad está ahí si la necesitas.
 
 ///
 
-Ahora, obtén los datos del usuario desde la base de datos (falsa), usando el `username` del campo del form.
+Ahora, obtén los datos del usuario desde la base de datos (falsa), usando el `username` del campo del formulario.
 
 Si no existe tal usuario, devolvemos un error diciendo "Incorrect username or password".
 
 Para el error, usamos la excepción `HTTPException`:
 
-{* ../../docs_src/security/tutorial003_an_py310.py hl[3,79:81] *}
+{* ../../docs_src/security/tutorial003.py hl[3,79:81] *}
 
-### Revisa el password
+### Revisa el password { #check-the-password }
 
 En este punto tenemos los datos del usuario de nuestra base de datos, pero no hemos revisado el password.
 
@@ -112,7 +112,7 @@ Nunca deberías guardar passwords en texto plano, así que, usaremos el sistema 
 
 Si los passwords no coinciden, devolvemos el mismo error.
 
-#### Hashing de passwords
+#### Hashing de passwords { #password-hashing }
 
 "Hacer hash" significa: convertir algún contenido (un password en este caso) en una secuencia de bytes (solo un string) que parece un galimatías.
 
@@ -120,15 +120,15 @@ Siempre que pases exactamente el mismo contenido (exactamente el mismo password)
 
 Pero no puedes convertir del galimatías al password.
 
-##### Por qué usar hashing de passwords
+##### Por qué usar hashing de passwords { #why-use-password-hashing }
 
 Si tu base de datos es robada, el ladrón no tendrá los passwords en texto plano de tus usuarios, solo los hashes.
 
 Entonces, el ladrón no podrá intentar usar esos mismos passwords en otro sistema (como muchos usuarios usan el mismo password en todas partes, esto sería peligroso).
 
-{* ../../docs_src/security/tutorial003_an_py310.py hl[82:85] *}
+{* ../../docs_src/security/tutorial003.py hl[82:85] *}
 
-#### Sobre `**user_dict`
+#### Sobre `**user_dict` { #about-user-dict }
 
 `UserInDB(**user_dict)` significa:
 
@@ -136,21 +136,21 @@ Entonces, el ladrón no podrá intentar usar esos mismos passwords en otro siste
 
 ```Python
 UserInDB(
-    username = user_dict["username"],
-    email = user_dict["email"],
-    full_name = user_dict["full_name"],
-    disabled = user_dict["disabled"],
-    hashed_password = user_dict["hashed_password"],
+    username=user_dict["username"],
+    email=user_dict["email"],
+    full_name=user_dict["full_name"],
+    disabled=user_dict["disabled"],
+    hashed_password=user_dict["hashed_password"],
 )
 ```
 
-/// info | Información
+/// note | Nota
 
-Para una explicación más completa de `**user_dict` revisa en [la documentación para **Extra Models**](../extra-models.md#about-user_indict){.internal-link target=_blank}.
+Para una explicación más completa de `**user_dict` revisa en [la documentación para **Extra Models**](../extra-models.md#about-user-in-model-dump).
 
 ///
 
-## Devolver el token
+## Devuelve el token { #return-the-token }
 
 El response del endpoint `token` debe ser un objeto JSON.
 
@@ -162,13 +162,13 @@ Para este ejemplo simple, vamos a ser completamente inseguros y devolver el mism
 
 /// tip | Consejo
 
-En el próximo capítulo, verás una implementación segura real, con hashing de passwords y tokens <abbr title="JSON Web Tokens">JWT</abbr>.
+En el próximo capítulo, verás una implementación segura real, con hashing de passwords y tokens <abbr title="JSON Web Tokens - Tokens web JSON">JWT</abbr>.
 
 Pero por ahora, enfoquémonos en los detalles específicos que necesitamos.
 
 ///
 
-{* ../../docs_src/security/tutorial003_an_py310.py hl[87] *}
+{* ../../docs_src/security/tutorial003.py hl[87] *}
 
 /// tip | Consejo
 
@@ -182,7 +182,7 @@ Para el resto, **FastAPI** lo maneja por ti.
 
 ///
 
-## Actualizar las dependencias
+## Actualiza las dependencias { #update-the-dependencies }
 
 Ahora vamos a actualizar nuestras dependencias.
 
@@ -194,9 +194,9 @@ Ambas dependencias solo devolverán un error HTTP si el usuario no existe, o si 
 
 Así que, en nuestro endpoint, solo obtendremos un usuario si el usuario existe, fue autenticado correctamente, y está activo:
 
-{* ../../docs_src/security/tutorial003_an_py310.py hl[58:66,69:74,94] *}
+{* ../../docs_src/security/tutorial003.py hl[58:66,69:74,94] *}
 
-/// info | Información
+/// note | Nota
 
 El header adicional `WWW-Authenticate` con el valor `Bearer` que estamos devolviendo aquí también es parte de la especificación.
 
@@ -214,11 +214,11 @@ Ese es el beneficio de los estándares...
 
 ///
 
-## Verlo en acción
+## Vélo en acción { #see-it-in-action }
 
-Abre la documentación interactiva: <a href="http://127.0.0.1:8000/docs" class="external-link" target="_blank">http://127.0.0.1:8000/docs</a>.
+Abre la documentación interactiva: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-### Autenticar
+### Autentícate { #authenticate }
 
 Haz clic en el botón "Authorize".
 
@@ -234,7 +234,7 @@ Después de autenticarte en el sistema, lo verás así:
 
 <img src="/img/tutorial/security/image05.png">
 
-### Obtener tus propios datos de usuario
+### Obtén tus propios datos de usuario { #get-your-own-user-data }
 
 Ahora usa la operación `GET` con la path `/users/me`.
 
@@ -260,7 +260,7 @@ Si haces clic en el icono de candado y cierras sesión, y luego intentas la mism
 }
 ```
 
-### Usuario inactivo
+### Usuario inactivo { #inactive-user }
 
 Ahora prueba con un usuario inactivo, autentícate con:
 
@@ -278,7 +278,7 @@ Obtendrás un error de "Usuario inactivo", como:
 }
 ```
 
-## Recapitulación
+## Recapitulación { #recap }
 
 Ahora tienes las herramientas para implementar un sistema de seguridad completo basado en `username` y `password` para tu API.
 
@@ -286,4 +286,4 @@ Usando estas herramientas, puedes hacer que el sistema de seguridad sea compatib
 
 El único detalle que falta es que en realidad no es "seguro" aún.
 
-En el próximo capítulo verás cómo usar un paquete de hashing de passwords seguro y tokens <abbr title="JSON Web Tokens">JWT</abbr>.
+En el próximo capítulo verás cómo usar un paquete de hashing de passwords seguro y tokens <abbr title="JSON Web Tokens - Tokens web JSON">JWT</abbr>.

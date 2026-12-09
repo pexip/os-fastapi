@@ -23,8 +23,8 @@ Aber wenn Sie sie mit Python-Typen deklarieren (im obigen Beispiel als `int`), w
 
 Die gleichen Prozesse, die für Pfad-Parameter gelten, werden auch auf Query-Parameter angewendet:
 
-* Editor Unterstützung (natürlich)
-* Daten-<abbr title="Konvertieren des Strings, der von einem HTTP-Request kommt, in Python-Daten">„Parsen“</abbr>
+* Editor-Unterstützung (natürlich)
+* Daten-<dfn title="Konvertieren des Strings, der von einem HTTP-Request kommt, in Python-Daten">„Parsen“</dfn>
 * Datenvalidierung
 * Automatische Dokumentation
 
@@ -61,23 +61,23 @@ gehen, werden die Parameterwerte Ihrer Funktion sein:
 
 Auf die gleiche Weise können Sie optionale Query-Parameter deklarieren, indem Sie deren Defaultwert auf `None` setzen:
 
-{* ../../docs_src/query_params/tutorial002_py310.py hl[7] *}
+{* ../../docs_src/query_params/tutorial002.py hl[7] *}
 
 In diesem Fall wird der Funktionsparameter `q` optional und standardmäßig `None` sein.
 
-/// check | Testen
+/// tip | Tipp
 
-Beachten Sie auch, dass **FastAPI** intelligent genug ist, um zu erkennen, dass `item_id` ein Pfad-Parameter ist und `q` keiner, daher muss letzteres ein Query-Parameter sein.
+Beachten Sie auch, dass **FastAPI** intelligent genug ist, um zu erkennen, dass der Pfad-Parameter `item_id` ein Pfad-Parameter ist und `q` keiner, daher muss letzteres ein Query-Parameter sein.
 
 ///
 
-## Query-Parameter Typkonvertierung { #query-parameter-type-conversion }
+## Typkonvertierung von Query-Parametern { #query-parameter-type-conversion }
 
 Sie können auch `bool`-Typen deklarieren, und sie werden konvertiert:
 
-{* ../../docs_src/query_params/tutorial003_py310.py hl[7] *}
+{* ../../docs_src/query_params/tutorial003.py hl[7] *}
 
-Wenn Sie nun zu:
+Wenn Sie in diesem Fall zu:
 
 ```
 http://127.0.0.1:8000/items/foo?short=1
@@ -107,7 +107,14 @@ oder
 http://127.0.0.1:8000/items/foo?short=yes
 ```
 
-gehen, oder zu irgendeiner anderen Variante der Groß-/Kleinschreibung (Alles groß, Anfangsbuchstabe groß, usw.), dann wird Ihre Funktion den Parameter `short` mit dem `bool`-Wert `True` sehen, ansonsten mit dem Wert `False`.
+gehen, oder zu irgendeiner anderen Variante der Groß-/Kleinschreibung (Alles groß, Anfangsbuchstabe groß, usw.), dann wird Ihre Funktion den Parameter `short` mit dem `bool`-Wert `True` sehen.
+
+Werte wie `0`, `false`, `off` und `no` (einschließlich Varianten der Groß-/Kleinschreibung) werden zu `False` konvertiert.
+
+Wenn `short` weggelassen wird, verwendet **FastAPI** dessen Defaultwert, der in diesem Beispiel `False` ist.
+
+Ein leerer Wert (`?short=`) oder ein nicht erkannter Wert (zum Beispiel `?short=maybe`) führt zu einem `422`-Validierungsfehler.
+
 
 ## Mehrere Pfad- und Query-Parameter { #multiple-path-and-query-parameters }
 
@@ -117,11 +124,11 @@ Und Sie müssen sie auch nicht in einer spezifischen Reihenfolge deklarieren.
 
 Parameter werden anhand ihres Namens erkannt:
 
-{* ../../docs_src/query_params/tutorial004_py310.py hl[6,8] *}
+{* ../../docs_src/query_params/tutorial004.py hl[6,8] *}
 
 ## Erforderliche Query-Parameter { #required-query-parameters }
 
-Wenn Sie einen Defaultwert für Nicht-Pfad-Parameter deklarieren (Bis jetzt haben wir nur Query-Parameter gesehen), dann ist der Parameter nicht erforderlich.
+Wenn Sie einen Defaultwert für Nicht-Pfad-Parameter deklarieren (bis jetzt haben wir nur Query-Parameter gesehen), dann ist der Parameter nicht erforderlich.
 
 Wenn Sie keinen spezifischen Wert haben wollen, sondern der Parameter einfach optional sein soll, dann setzen Sie den Defaultwert auf `None`.
 
@@ -129,7 +136,7 @@ Aber wenn Sie wollen, dass ein Query-Parameter erforderlich ist, vergeben Sie ei
 
 {* ../../docs_src/query_params/tutorial005.py hl[6:7] *}
 
-Hier ist `needy` ein erforderlicher Query-Parameter vom Typ `str`.
+Hier ist der Query-Parameter `needy` ein erforderlicher Query-Parameter vom Typ `str`.
 
 Wenn Sie in Ihrem Browser eine URL wie:
 
@@ -137,7 +144,7 @@ Wenn Sie in Ihrem Browser eine URL wie:
 http://127.0.0.1:8000/items/foo-item
 ```
 
-... öffnen, ohne den benötigten Parameter `needy`, dann erhalten Sie einen Fehler wie den folgenden:
+... öffnen, ohne den erforderlichen Parameter `needy` hinzuzufügen, dann erhalten Sie einen Fehler wie den folgenden:
 
 ```JSON
 {
@@ -161,7 +168,7 @@ Da `needy` ein erforderlicher Parameter ist, müssen Sie ihn in der URL setzen:
 http://127.0.0.1:8000/items/foo-item?needy=sooooneedy
 ```
 
-... Das funktioniert:
+... das funktioniert:
 
 ```JSON
 {
@@ -172,9 +179,9 @@ http://127.0.0.1:8000/items/foo-item?needy=sooooneedy
 
 Und natürlich können Sie einige Parameter als erforderlich, einige mit Defaultwert, und einige als vollständig optional definieren:
 
-{* ../../docs_src/query_params/tutorial006_py310.py hl[8] *}
+{* ../../docs_src/query_params/tutorial006.py hl[8] *}
 
-In diesem Fall gibt es drei Query-Parameter:
+In diesem Fall gibt es 3 Query-Parameter:
 
 * `needy`, ein erforderlicher `str`.
 * `skip`, ein `int` mit einem Defaultwert `0`.
@@ -182,6 +189,6 @@ In diesem Fall gibt es drei Query-Parameter:
 
 /// tip | Tipp
 
-Sie können auch `Enum`s verwenden, auf die gleiche Weise wie mit [Pfad-Parametern](path-params.md#predefined-values){.internal-link target=_blank}.
+Sie können auch `Enum`s verwenden, auf die gleiche Weise wie mit [Pfad-Parametern](path-params.md#predefined-values).
 
 ///
